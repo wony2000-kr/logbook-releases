@@ -1,8 +1,601 @@
 {
   "app": "Logbook",
   "kind": "pack",
-  "version": "2026.12.15-1",
+  "version": "2026.12.15-2",
   "minAppVersion": "0.8.0",
-  "notes": "첫 규칙 팩 (내용 없음 · 업데이트 연결 확인용)",
-  "data": {}
+  "notes": "창 제목 규칙(Edge·Claude·Windows Terminal·GitHub Desktop·Heartbeat·와일리 메신저), 공용 도구·업무 아님 분류, PowerShell 스크립트 기록, 와일리 그룹웨어 사이트 6개(일정은 설정 > 그룹웨어 보완에서 본인 이름 입력), Teams 대화방 이름 읽기",
+  "data": {
+    "rules": [
+      {
+        "packId": "edge-title-profile",
+        "app": "msedge.exe",
+        "mode": "parts",
+        "parts": [
+          {
+            "kind": "field",
+            "field": "페이지 제목"
+          },
+          {
+            "kind": "any"
+          },
+          {
+            "kind": "same",
+            "values": [
+              "Microsoft Edge"
+            ]
+          }
+        ],
+        "flex": 0,
+        "meeting": null,
+        "enabled": true,
+        "sample": "문서 제목 - 회사 - Microsoft Edge"
+      },
+      {
+        "packId": "edge-title",
+        "app": "msedge.exe",
+        "mode": "parts",
+        "parts": [
+          {
+            "kind": "field",
+            "field": "페이지 제목"
+          },
+          {
+            "kind": "same",
+            "values": [
+              "Microsoft Edge"
+            ]
+          }
+        ],
+        "flex": 0,
+        "meeting": null,
+        "enabled": true,
+        "sample": "문서 제목 - Microsoft Edge"
+      },
+      {
+        "packId": "claude-app",
+        "app": "claude.exe",
+        "mode": "parts",
+        "parts": [
+          {
+            "kind": "field",
+            "field": "내용"
+          }
+        ],
+        "flex": 0,
+        "meeting": null,
+        "enabled": true,
+        "sample": "Claude"
+      },
+      {
+        "packId": "windows-terminal",
+        "app": "windowsterminal.exe",
+        "mode": "parts",
+        "parts": [
+          {
+            "kind": "field",
+            "field": "내용"
+          }
+        ],
+        "flex": 0,
+        "meeting": null,
+        "enabled": true,
+        "sample": "명령 프롬프트"
+      },
+      {
+        "packId": "github-desktop",
+        "app": "githubdesktop.exe",
+        "mode": "parts",
+        "parts": [
+          {
+            "kind": "field",
+            "field": "내용"
+          }
+        ],
+        "flex": 0,
+        "meeting": null,
+        "enabled": true,
+        "sample": "GitHub Desktop"
+      },
+      {
+        "packId": "heartbeat",
+        "app": "heartbeat.exe",
+        "mode": "parts",
+        "parts": [
+          {
+            "kind": "field",
+            "field": "내용"
+          }
+        ],
+        "flex": 0,
+        "meeting": null,
+        "enabled": true,
+        "sample": "Heartbeat"
+      },
+      {
+        "app": "wyliemessenger.exe",
+        "mode": "parts",
+        "parts": [
+          {
+            "kind": "field",
+            "field": "내용"
+          }
+        ],
+        "flex": 0,
+        "meeting": null,
+        "enabled": true,
+        "sample": "wylieMessenger",
+        "packId": "wylie-messenger"
+      }
+    ],
+    "classify": {
+      "projects": [],
+      "categories": [],
+      "rules": [
+        {
+          "enabled": true,
+          "any": true,
+          "conds": [
+            {
+              "field": "app",
+              "op": "eq",
+              "value": "V3SUI"
+            }
+          ],
+          "project": "",
+          "category": "공용 도구"
+        },
+        {
+          "enabled": true,
+          "any": true,
+          "conds": [
+            {
+              "field": "app",
+              "op": "eq",
+              "value": "Bandizip"
+            }
+          ],
+          "project": "",
+          "category": "공용 도구"
+        },
+        {
+          "enabled": true,
+          "any": true,
+          "conds": [
+            {
+              "field": "app",
+              "op": "eq",
+              "value": "BANDIZIP-SETUP-STD-X64"
+            }
+          ],
+          "project": "",
+          "category": "공용 도구"
+        },
+        {
+          "enabled": true,
+          "any": true,
+          "conds": [
+            {
+              "field": "app",
+              "op": "eq",
+              "value": "powershell"
+            }
+          ],
+          "project": "",
+          "category": "공용 도구"
+        },
+        {
+          "enabled": true,
+          "any": true,
+          "conds": [
+            {
+              "field": "app",
+              "op": "eq",
+              "value": "WindowsTerminal"
+            }
+          ],
+          "project": "",
+          "category": "공용 도구"
+        },
+        {
+          "enabled": true,
+          "any": true,
+          "conds": [
+            {
+              "field": "app",
+              "op": "eq",
+              "value": "Heartbeat"
+            }
+          ],
+          "project": "",
+          "category": "공용 도구"
+        },
+        {
+          "enabled": true,
+          "any": true,
+          "conds": [
+            {
+              "field": "app",
+              "op": "eq",
+              "value": "LockApp"
+            }
+          ],
+          "project": "",
+          "category": "업무 아님"
+        },
+        {
+          "enabled": true,
+          "any": true,
+          "conds": [
+            {
+              "field": "site",
+              "op": "eq",
+              "value": "와일리 그룹웨어"
+            }
+          ],
+          "project": "",
+          "category": "공용 도구"
+        },
+        {
+          "enabled": true,
+          "any": true,
+          "conds": [
+            {
+              "field": "site",
+              "op": "eq",
+              "value": "와일리 웹메일"
+            }
+          ],
+          "project": "",
+          "category": "공용 도구"
+        },
+        {
+          "enabled": true,
+          "any": true,
+          "conds": [
+            {
+              "field": "site",
+              "op": "eq",
+              "value": "일정"
+            }
+          ],
+          "project": "",
+          "category": "공용 도구"
+        },
+        {
+          "enabled": true,
+          "any": true,
+          "conds": [
+            {
+              "field": "site",
+              "op": "eq",
+              "value": "groupware.wyliedev.co.kr"
+            }
+          ],
+          "project": "",
+          "category": "공용 도구"
+        },
+        {
+          "enabled": true,
+          "any": true,
+          "conds": [
+            {
+              "field": "app",
+              "op": "eq",
+              "value": "wylieMessenger"
+            }
+          ],
+          "project": "",
+          "category": "공용 도구"
+        }
+      ]
+    },
+    "tools": [
+      {
+        "packId": "ps1-script",
+        "name": "PowerShell 스크립트",
+        "kind": "script",
+        "ext": "ps1",
+        "enabled": true
+      }
+    ],
+    "sites": [
+      {
+        "name": "와일리 웹메일",
+        "enabled": true,
+        "level": "full",
+        "match": {
+          "host": "gw.wylie.co.kr",
+          "path": "/app/mail"
+        },
+        "actions": [
+          {
+            "name": "메일 보냄",
+            "kind": "mailSent",
+            "trigger": {
+              "type": "click",
+              "text": "메일쓰기"
+            },
+            "path": ""
+          }
+        ],
+        "fields": [
+          {
+            "name": "제목",
+            "from": "label",
+            "label": "제목",
+            "input": true
+          }
+        ],
+        "lists": [
+          {
+            "kind": "mail",
+            "name": "목록",
+            "columns": {
+              "date": "@-2",
+              "title": "@1",
+              "who": "@0"
+            },
+            "path": "",
+            "filter": {
+              "name": "",
+              "byWho": true,
+              "byTitle": true
+            },
+            "attendance": true,
+            "row": "TR|ui-draggable",
+            "when": {
+              "text": "보낸메일함",
+              "tag": "span"
+            },
+            "auto": {
+              "on": true,
+              "url": "https://gw.wylie.co.kr/app/mail/home/?state=1",
+              "everyHours": 24,
+              "press": [
+                "보낸메일함"
+              ]
+            }
+          }
+        ],
+        "template": "webmail",
+        "packId": "wylie-webmail"
+      },
+      {
+        "name": "출근/퇴근",
+        "enabled": true,
+        "level": "full",
+        "match": {
+          "host": "gw.wylie.co.kr",
+          "path": "/app/ehr"
+        },
+        "actions": [
+          {
+            "name": "출근",
+            "kind": "checkin",
+            "trigger": {
+              "type": "appear",
+              "text": "근태현황"
+            },
+            "path": ""
+          },
+          {
+            "name": "퇴근",
+            "kind": "checkout",
+            "trigger": {
+              "type": "appear",
+              "text": "근태현황"
+            },
+            "path": ""
+          }
+        ],
+        "fields": [],
+        "lists": [
+          {
+            "kind": "attendance",
+            "name": "목록",
+            "columns": {
+              "date": "일자",
+              "in": "업무시작",
+              "out": "업무종료"
+            },
+            "path": "",
+            "filter": {
+              "name": "",
+              "byWho": false,
+              "byTitle": true
+            },
+            "attendance": true,
+            "auto": {
+              "on": true,
+              "url": "https://gw.wylie.co.kr/app/ehr/timeline/my",
+              "everyHours": 24,
+              "press": []
+            }
+          }
+        ],
+        "template": "attendance",
+        "packId": "wylie-attendance"
+      },
+      {
+        "name": "일정",
+        "enabled": true,
+        "level": "full",
+        "match": {
+          "host": "gw.wylie.co.kr",
+          "path": "/app/calendar"
+        },
+        "actions": [],
+        "fields": [],
+        "lists": [
+          {
+            "name": "캘린더 목록",
+            "columns": {
+              "date": "날짜",
+              "time": "기간",
+              "title": "제목",
+              "who": "참석자"
+            },
+            "path": "",
+            "filter": {
+              "name": "",
+              "byWho": true,
+              "byTitle": true
+            },
+            "attendance": true,
+            "auto": {
+              "on": true,
+              "url": "https://gw.wylie.co.kr/app/calendar/agenda",
+              "everyHours": 6
+            }
+          }
+        ],
+        "template": "calendar",
+        "packId": "wylie-calendar"
+      },
+      {
+        "name": "와일리 그룹웨어",
+        "enabled": true,
+        "level": "full",
+        "match": {
+          "host": "gw.wylie.co.kr",
+          "path": ""
+        },
+        "actions": [],
+        "fields": [],
+        "lists": [],
+        "packId": "wylie-groupware"
+      },
+      {
+        "name": "와일리 내부 결제",
+        "enabled": true,
+        "level": "full",
+        "match": {
+          "host": "gw.wylie.co.kr",
+          "path": "/app/approval/document"
+        },
+        "actions": [
+          {
+            "name": "결재 요청",
+            "kind": "task",
+            "trigger": {
+              "type": "click",
+              "text": "결재요청"
+            },
+            "path": ""
+          }
+        ],
+        "fields": [
+          {
+            "name": "제목",
+            "from": "title",
+            "part": 0
+          }
+        ],
+        "lists": [],
+        "template": "approval",
+        "packId": "wylie-approval"
+      },
+      {
+        "name": "와일리 게시물",
+        "enabled": true,
+        "level": "full",
+        "match": {
+          "host": "gw.wylie.co.kr",
+          "path": "/app/board/post"
+        },
+        "actions": [
+          {
+            "name": "등록",
+            "kind": "task",
+            "trigger": {
+              "type": "click",
+              "text": "이야기 하기"
+            },
+            "path": ""
+          }
+        ],
+        "fields": [
+          {
+            "name": "업무 건 번호",
+            "from": "label",
+            "label": "전사게시판"
+          }
+        ],
+        "lists": [],
+        "template": "board",
+        "packId": "wylie-board"
+      }
+    ],
+    "chatReaders": [
+      {
+        "app": "ms-teams.exe",
+        "label": "Microsoft Teams",
+        "enabled": true,
+        "locator": {
+          "steps": [
+            {
+              "ct": "ControlType.Pane",
+              "cls": "Chrome_WidgetWin_1",
+              "idx": 1
+            },
+            {
+              "ct": "ControlType.Pane",
+              "cls": "RootView",
+              "idx": 0
+            },
+            {
+              "ct": "ControlType.Pane",
+              "cls": "NonClientView",
+              "idx": 0
+            },
+            {
+              "ct": "ControlType.Pane",
+              "cls": "NativeFrameView",
+              "idx": 0
+            },
+            {
+              "ct": "ControlType.Pane",
+              "cls": "ClientView",
+              "idx": 0
+            },
+            {
+              "ct": "ControlType.Document",
+              "cls": "",
+              "idx": 0
+            },
+            {
+              "ct": "ControlType.Pane",
+              "cls": "",
+              "idx": 0
+            },
+            {
+              "ct": "ControlType.Group",
+              "cls": "",
+              "idx": 0
+            },
+            {
+              "ct": "ControlType.Group",
+              "cls": "fui-AppLayout ___1qw8lf9 f1ewtqcl f13qh94s f1l02sjl f1immsc2 f6dzj5z f10pi13n fly5x3f f1eay3tv f1uxznzt fm9jat7 f138vucn",
+              "idx": 0
+            },
+            {
+              "ct": "ControlType.Group",
+              "cls": "",
+              "idx": 1
+            },
+            {
+              "ct": "ControlType.Text",
+              "cls": "fui-StyledText ___1h7gh80 f122n59 frmb9ip f89nj2a f9fzcap f1s184ao fz5stix f1a3p1vp f1cmbuwj f19n0e5",
+              "idx": 0
+            }
+          ],
+          "aid": "",
+          "dx": 520,
+          "dy": 82
+        },
+        "test": null,
+        "packId": "teams-chat-name"
+      }
+    ]
+  }
 }
