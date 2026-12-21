@@ -1,9 +1,9 @@
 {
   "app": "Logbook",
   "kind": "pack",
-  "version": "2026.12.18-1",
+  "version": "2026.12.18-2",
   "minAppVersion": "0.8.0",
-  "notes": "창 제목 규칙(Edge·Claude·Windows Terminal·GitHub Desktop·Heartbeat·와일리 메신저), 공용 도구·업무 아님 분류, PowerShell 스크립트 기록, 와일리 그룹웨어 사이트 6개(일정은 설정 > 그룹웨어 보완에서 본인 이름 입력), Teams 대화방 이름 읽기 · 웹메일 \"메일 보냄\"은 보내기 버튼을 누를 때 기록",
+  "notes": "창 제목 규칙(Edge·Claude·Windows Terminal·GitHub Desktop·Heartbeat·와일리 메신저), 공용 도구·업무 아님 분류, PowerShell 스크립트 기록, 와일리 그룹웨어 사이트 6개(일정은 설정 > 그룹웨어 보완에서 본인 이름 입력), Teams 대화방 이름 읽기 · 웹메일 \"메일 보냄\"은 보내기 버튼을 누를 때 기록 · 웹메일 목록은 메뉴가 있는 안쪽 화면(/app/mail/home)에서 읽음",
   "data": {
     "rules": [
       {
@@ -349,7 +349,7 @@
             },
             "auto": {
               "on": true,
-              "url": "https://gw.wylie.co.kr/app/mail/home/?state=1",
+              "url": "https://gw.wylie.co.kr/app/mail/home",
               "everyHours": 24,
               "press": [
                 "보낸메일함"
